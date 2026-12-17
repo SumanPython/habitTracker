@@ -1,0 +1,42 @@
+pipeline:
+  name: Pipeline_Remote
+  identifier: Pipeline_Remote
+  projectIdentifier: default_project
+  orgIdentifier: default
+  tags: {}
+  stages:
+    - stage:
+        name: Build_Stage
+        identifier: Build_Stage
+        description: ""
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: ShellScript
+                  name: Print_Hello_Message
+                  identifier: Print_Hello_Message
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: |-
+                          echo "=================================="
+                          echo "Hello from Harness Remote Pipeline"
+                          echo "Learning CI/CD with Harness"
+                          echo "=================================="
+
+                          echo "Current working directory:"
+                          pwd
+
+                          echo "Current user:"
+                          whoami
+
+                          echo "Pipeline execution successful!"
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+        tags: {}
