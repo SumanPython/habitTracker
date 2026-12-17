@@ -103,6 +103,9 @@ h1 {
 .habit-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "details actions"
+    "weekly weekly";
   align-items: center;
   gap: 16px;
   border: 1px solid #dde4df;
@@ -110,6 +113,14 @@ h1 {
   padding: 18px;
   background: #fff;
   box-shadow: 0 6px 20px rgba(31, 57, 44, 0.05);
+}
+
+.habit-card > :first-child {
+  grid-area: details;
+}
+
+.habit-card > .habit-actions {
+  grid-area: actions;
 }
 
 .habit-card.done {
@@ -127,6 +138,45 @@ h1 {
   margin: 0;
   color: #718078;
   font-size: 0.9rem;
+}
+
+.weekly-view {
+  grid-area: weekly;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(28px, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.week-day {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: #718078;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.week-box {
+  width: 100%;
+  max-width: 42px;
+  aspect-ratio: 1;
+  border: 2px solid #cbd4ce;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.week-day.completed .week-box {
+  border-color: #2f8058;
+  background: #2f8058;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.16);
+}
+
+.week-day.today .week-box {
+  outline: 2px solid #acd6bd;
+  outline-offset: 2px;
 }
 
 .habit-actions {
@@ -211,6 +261,10 @@ h1 {
 
   .habit-card {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "details"
+      "weekly"
+      "actions";
   }
 
   .habit-actions {

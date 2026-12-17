@@ -56,12 +56,18 @@ function calculateStreak(completedDates) {
   return streak;
 }
 
+function getLast7Days() {
+  const today = parseDateKey(getLocalDateKey());
+  return Array.from({ length: 7 }, (_, index) => addDays(today, index - 6));
+}
+
 function render() {
   const todayKey = getLocalDateKey();
   habitList.replaceChildren();
   emptyState.classList.toggle("hidden", habits.length > 0);
 
   habits.forEach((habit) => {
+    const completedDates = new Set(habit.completedDates || []);
     const isDoneToday = (habit.completedDates || []).includes(todayKey);
     const streak = calculateStreak(habit.completedDates);
 
@@ -77,6 +83,38 @@ function render() {
     streakText.className = "streak";
     streakText.textContent = `${streak} day${streak === 1 ? "" : "s"} streak`;
     details.append(name, streakText);
+
+    const weeklyView = document.createElement("div");
+    weeklyView.className = "weekly-view";
+    weeklyView.setAttribute("aria-label", `Last 7 days for ${habit.name}`);
+
+    getLast7Days().forEach((date) => {
+      const dateKey = getLocalDateKey(date);
+      const isCompleted = completedDates.has(dateKey);
+      const isToday = dateKey === todayKey;
+
+      const day = document.createElement("div");
+      day.className = `week-day${isCompleted ? " completed" : ""}${isToday ? " today" : ""}`;
+      day.title = `${new Intl.DateTimeFormat(undefined, {
+        weekday: "long",
+        month: "short",
+        day: "numeric"
+      }).format(date)}${isCompleted ? " - completed" : " - not completed"}`;
+      day.setAttribute("aria-label", day.title);
+
+      const weekday = document.createElement("span");
+      weekday.className = "week-day-name";
+      weekday.textContent = new Intl.DateTimeFormat(undefined, {
+        weekday: "short"
+      }).format(date).slice(0, 2);
+
+      const box = document.createElement("span");
+      box.className = "week-box";
+      box.setAttribute("aria-hidden", "true");
+
+      day.append(weekday, box);
+      weeklyView.append(day);
+    });
 
     const actions = document.createElement("div");
     actions.className = "habit-actions";
@@ -97,7 +135,7 @@ function render() {
     deleteButton.addEventListener("click", () => deleteHabit(habit.id));
 
     actions.append(doneButton, deleteButton);
-    card.append(details, actions);
+    card.append(details, weeklyView, actions);
     habitList.append(card);
   });
 }
