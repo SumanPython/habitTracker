@@ -93,7 +93,8 @@ function render() {
       const isCompleted = completedDates.has(dateKey);
       const isToday = dateKey === todayKey;
 
-      const day = document.createElement("div");
+      const day = document.createElement("button");
+      day.type = "button";
       day.className = `week-day${isCompleted ? " completed" : ""}${isToday ? " today" : ""}`;
       day.title = `${new Intl.DateTimeFormat(undefined, {
         weekday: "long",
@@ -101,6 +102,8 @@ function render() {
         day: "numeric"
       }).format(date)}${isCompleted ? " - completed" : " - not completed"}`;
       day.setAttribute("aria-label", day.title);
+      day.setAttribute("aria-pressed", String(isCompleted));
+      day.addEventListener("click", () => toggleHabitDate(habit.id, dateKey));
 
       const weekday = document.createElement("span");
       weekday.className = "week-day-name";
@@ -146,15 +149,31 @@ function toggleHabit(id) {
   if (!habit) return;
 
   const completedDates = new Set(habit.completedDates || []);
-  if (completedDates.has(todayKey)) {
-    completedDates.delete(todayKey);
-  } else {
-    completedDates.add(todayKey);
-  }
+  toggleCompletedDate(completedDates, todayKey);
 
   habit.completedDates = [...completedDates].sort();
   saveHabits();
   render();
+}
+
+function toggleHabitDate(id, dateKey) {
+  const habit = habits.find((item) => item.id === id);
+  if (!habit) return;
+
+  const completedDates = new Set(habit.completedDates || []);
+  toggleCompletedDate(completedDates, dateKey);
+
+  habit.completedDates = [...completedDates].sort();
+  saveHabits();
+  render();
+}
+
+function toggleCompletedDate(completedDates, dateKey) {
+  if (completedDates.has(dateKey)) {
+    completedDates.delete(dateKey);
+  } else {
+    completedDates.add(dateKey);
+  }
 }
 
 function deleteHabit(id) {

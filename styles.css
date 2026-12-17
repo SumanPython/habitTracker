@@ -153,10 +153,14 @@ h1 {
   display: grid;
   justify-items: center;
   gap: 5px;
+  border: 0;
+  padding: 0;
+  background: transparent;
   color: #718078;
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
+  cursor: pointer;
 }
 
 .week-box {
