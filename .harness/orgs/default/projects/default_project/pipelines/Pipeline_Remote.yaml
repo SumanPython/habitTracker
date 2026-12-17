@@ -36,6 +36,7 @@ pipeline:
                           whoami
 
                           echo "Pipeline execution successful!"
+                          echo "Running from Harness Remote Pipeline"
                     environmentVariables: []
                     outputVariables: []
                   timeout: 10m
